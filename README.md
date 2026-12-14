@@ -1,40 +1,23 @@
-# VC Study
+# VC Study — v1.1
 
-VC Study (Velocity Comfort Study) is a simple desktop study planner built with Python, CustomTkinter, and SQLite.
+A desktop study planner built with Python, CustomTkinter, and SQLite.
 
 ## Features
+- Create, edit, delete, and complete study tasks
+- Subject, deadline, priority, and notes
+- Purple-accented design with Dark, Light, and System appearance modes
+- Relative deadline labels and overdue highlighting
+- Sort tasks by deadline
+- Filters for All, Today, This week, Active, and Completed
+- Dashboard with today's tasks, overdue count, completion percentage, and next deadline
+- Search and automatic SQLite storage
 
-- Add, edit, and delete study tasks
-- Mark tasks as completed
-- Filter tasks by all, active, or completed
-- Search by title, subject, notes, or due date
-- Store a subject, due date, priority, and notes for each task
-- Light, dark, and system appearance modes
-- Local SQLite database created automatically
+## Run
+```bash
+python -m pip install -r requirements.txt
+python main.py
+```
 
-## Requirements
+Dates accept `YYYY-MM-DD` and `DD.MM.YYYY` (also `DD/MM/YYYY`). Dates are stored in ISO format in SQLite.
 
-- Python 3.10 or newer
-- pip
-
-## Setup
-
-1. Download and extract the project archive.
-2. Open a terminal in the extracted `VC_Study` folder.
-3. Install the dependency:
-
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-
-4. Start the app:
-
-   ```bash
-   python main.py
-   ```
-
-The app creates `vc_study.db` automatically in the project folder the first time it runs. The database is local and should not be committed to GitHub.
-
-## Notes
-
-This is a recreated starter version of VC Study packaged for local use. It is not a copy of the old repository contents.
+The local database `vc_study.db` is created automatically next to the app.

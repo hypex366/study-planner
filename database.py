@@ -28,8 +28,8 @@ class Database:
     def get_tasks(self):
         rows = self.connection.execute(
             "SELECT * FROM tasks ORDER BY completed ASC, "
-            "CASE priority WHEN 'High' THEN 0 WHEN 'Normal' THEN 1 ELSE 2 END, "
-            "CASE WHEN due_date = '' THEN 1 ELSE 0 END, due_date ASC, id DESC"
+            "CASE WHEN due_date = '' THEN 1 ELSE 0 END, due_date ASC, "
+            "CASE priority WHEN 'High' THEN 0 WHEN 'Normal' THEN 1 ELSE 2 END, id DESC"
         ).fetchall()
         return [dict(row) for row in rows]
 
