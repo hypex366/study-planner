@@ -1,23 +1,46 @@
-# VC Study — v1.1
+# VC Study
 
-A desktop study planner built with Python, CustomTkinter, and SQLite.
+Настольный планировщик учёбы на Python и CustomTkinter.
 
-## Features
-- Create, edit, delete, and complete study tasks
-- Subject, deadline, priority, and notes
-- Purple-accented design with Dark, Light, and System appearance modes
-- Relative deadline labels and overdue highlighting
-- Sort tasks by deadline
-- Filters for All, Today, This week, Active, and Completed
-- Dashboard with today's tasks, overdue count, completion percentage, and next deadline
-- Search and automatic SQLite storage
+## Запуск
 
-## Run
-```bash
-python -m pip install -r requirements.txt
-python main.py
-```
+Установите Python 3.10 или новее. Откройте терминал в папке проекта и выполните:
 
-Dates accept `YYYY-MM-DD` and `DD.MM.YYYY` (also `DD/MM/YYYY`). Dates are stored in ISO format in SQLite.
+    python -m pip install -r requirements.txt
+    python main.py
 
-The local database `vc_study.db` is created automatically next to the app.
+При первом запуске рядом с программой создаётся база vc_study.db. Настройки хранятся в settings.json.
+
+## Возможности
+
+- Создание, редактирование, завершение и удаление задач.
+- Выбор дедлайна в календаре, просмотр задач по неделям.
+- Поиск и фильтры задач, статистика выполнения.
+- Таймер фокуса с паузой, сбросом и настройкой длительности работы и отдыха.
+- Русский и английский языки, светлая и тёмная темы.
+- Короткие анимации переходов и прогресса, кольцевой таймер. Анимации можно отключить в настройках. В простое анимационные обновления не выполняются.
+- Главный экран показывает приветствие и прогресс задач со сроком на сегодня.
+- Всплывающие напоминания о дедлайнах работают, пока приложение открыто. В настройках можно отключить их или выбрать день дедлайна, 1 или 3 дня заранее. Просроченные задачи тоже учитываются.
+- Экспорт CSV, резервная копия JSON и восстановление из неё в настройках.
+
+## Файлы
+
+- main.py — интерфейс, задачи, статистика и таймер.
+- database.py — хранение задач и работа с SQLite.
+- calendar_picker.py — окно выбора даты.
+- i18n.py — переводы интерфейса.
+- motion.py — короткие анимации с отменой обновлений.
+- tests/test_app.py — автоматические проверки.
+- IDEAS.md — идеи для дальнейшего развития.
+
+## Проверки
+
+После установки зависимостей выполните в папке проекта:
+
+    python -m unittest discover -s tests -v
+
+Для проверок интерфейса нужен доступный графический экран. Тесты используют временные базы данных.
+
+## Перенос данных
+
+Закройте приложение и скопируйте существующий vc_study.db в папку с main.py перед запуском новой версии. Можно также создать резервную копию JSON в настройках старой версии и восстановить её в новой. Архив проекта не содержит пользовательскую базу и настройки.

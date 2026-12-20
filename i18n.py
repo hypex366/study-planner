@@ -1,0 +1,76 @@
+"""Interface translations. User-entered text is displayed unchanged."""
+
+RU = {
+    "Dashboard": "Главная", "Tasks": "Задачи", "Calendar": "Календарь",
+    "Statistics": "Статистика", "Focus": "Фокус", "Settings": "Настройки",
+    "Study planner": "Учёба по плану", "New task": "Новая задача",
+    "Good morning": "Доброе утро", "Good afternoon": "Добрый день",
+    "Good evening": "Добрый вечер", "Today's progress": "Прогресс на сегодня",
+    "Deadline reminders": "Напоминания о сроках", "Show reminder popups": "Показывать напоминания",
+    "On due date": "В день дедлайна", "One day before": "За 1 день",
+    "Three days before": "За 3 дня", "{count} tasks need attention": "Задач требуют внимания: {count}",
+    "Close": "Закрыть",
+    "Search": "Поиск", "Search tasks": "Поиск задач", "Clear": "Очистить",
+    "All": "Все", "Today": "Сегодня", "This week": "На этой неделе",
+    "Overdue": "Просроченные", "Active": "Активные", "Completed": "Выполненные",
+    "All subjects": "Все предметы", "Any priority": "Любой приоритет",
+    "High": "Высокий", "Normal": "Обычный", "Low": "Низкий",
+    "Deadline": "Срок", "Subject": "Предмет", "Priority": "Приоритет",
+    "Title": "Название", "Hide completed": "Скрывать выполненные",
+    "Found: {count}": "Найдено задач: {count}", "No tasks found": "Задач не найдено",
+    "Change filters or add a task.": "Измени фильтры или добавь задачу.",
+    "Study dashboard": "Панель учёбы", "Your study plan at a glance": "Учебный план на одном экране",
+    "Due today": "На сегодня", "Overdue tasks": "Просрочено", "Progress": "Прогресс",
+    "Focus today": "Фокус сегодня", "{minutes} min": "{minutes} мин",
+    "{done} of {total}": "{done} из {total}", "Upcoming deadlines": "Ближайшие дедлайны",
+    "No deadlines yet": "Пока нет дедлайнов", "Focus session": "Фокус-сессия",
+    "Open timer": "Открыть таймер", "View tasks": "Все задачи",
+    "No deadline": "Без срока", "Tomorrow": "Завтра", "In {days} days": "Через {days} дн.",
+    "{days} days overdue": "Просрочено на {days} дн.", "No subject": "Без предмета",
+    "Notes": "Заметки", "Description": "Описание", "Edit": "Изменить",
+    "Delete": "Удалить", "Save": "Сохранить", "Cancel": "Отмена",
+    "Task details": "Детали задачи", "Title is required": "Укажи название задачи",
+    "Choose deadline": "Выбрать дедлайн",
+    "Previous": "Назад", "Next": "Далее", "Select": "Выбрать",
+    "Delete task?": "Удалить задачу?", "Delete this task?": "Удалить эту задачу?",
+    "Task completed": "Задача выполнена", "Undo": "Отменить",
+    "Weekly schedule": "Расписание недели", "Go to today": "К текущей неделе",
+    "No tasks": "Нет задач", "+ {count} more": "+ ещё {count}",
+    "Study statistics": "Статистика учёбы", "All completed": "Всего выполнено",
+    "Completed this week": "Выполнено за неделю", "Focus this week": "Фокус за неделю",
+    "Overall progress": "Общий прогресс", "Weekly plan": "План на неделю",
+    "Upcoming this week: {count}": "Дедлайнов на неделе: {count}",
+    "Focus timer": "Таймер фокуса", "Work": "Работа", "Break": "Отдых",
+    "No task": "Без задачи", "Start": "Старт", "Pause": "Пауза",
+    "Resume": "Продолжить", "Reset": "Сбросить",
+    "Session complete": "Сессия завершена", "Time for a break.": "Пора отдохнуть.",
+    "Break complete": "Отдых завершён", "Ready for another session?": "Готов к новой сессии?",
+    "Timer settings": "Настройка таймера", "Work minutes": "Минуты работы",
+    "Break minutes": "Минуты отдыха", "Enter whole minutes from 1 to 180.": "Введи целое число от 1 до 180 минут.",
+    "Appearance": "Оформление", "Dark": "Тёмная", "Light": "Светлая",
+    "Interface animations": "Анимации интерфейса",
+    "Color theme": "Цветовая тема", "Violet": "Фиолетовая", "Ocean": "Океан",
+    "Forest": "Лес", "Sunset": "Закат",
+    "System": "Системная", "Language": "Язык", "Week starts on": "Начало недели",
+    "Monday": "Понедельник", "Sunday": "Воскресенье",
+    "Data and backups": "Данные и резервные копии", "Export CSV": "Экспорт CSV",
+    "Backup JSON": "Резервная копия JSON", "Restore JSON": "Восстановить JSON",
+    "Saved": "Сохранено", "Error": "Ошибка", "Restore backup?": "Восстановить копию?",
+    "Current tasks will be replaced. A backup will be saved first.": "Текущие задачи будут заменены. Сначала будет сохранена резервная копия.",
+    "Restored": "Восстановлено", "Local data": "Локальные данные",
+    "Settings and data": "Настройки и данные", "Save settings": "Сохранить настройки",
+}
+
+MONTHS = {
+    "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
+    "ru": ("Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"),
+}
+WEEKDAYS = {
+    "en": ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
+    "ru": ("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"),
+}
+
+
+def translate(language: str, key: str, **values: object) -> str:
+    """Translate a UI key and interpolate values after translation."""
+    return (RU.get(key, key) if language == "ru" else key).format(**values)

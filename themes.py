@@ -1,0 +1,28 @@
+"""Colour palettes and layout settings for the desktop themes."""
+
+THEMES = {
+    "Violet": dict(primary="#8656DF", hover="#7042C1", accent="#AC8AF8",
+                   hero="#56339C", hero_muted="#E0D4FF", hero_track="#7959B5",
+                   side=("#E8E3F0", "#211D2D"), surface=("#F8F6FA", "#24212E"),
+                   alt=("#EDE8F2", "#302B3C"), background=("#EFECF3", "#191722"),
+                   line=("#DAD4E3", "#40394F"), muted=("#596579", "#A8A3B7"),
+                   radius=18, motif="stars"),
+    "Ocean": dict(primary="#087D92", hover="#066779", accent="#58C8D6",
+                  hero="#07586B", hero_muted="#C6E9EC", hero_track="#24788A",
+                  side=("#DCE9EB", "#142B35"), surface=("#F3F8F8", "#1D323B"),
+                  alt=("#E1EEEE", "#25424C"), background=("#E8F0F0", "#12242D"),
+                  line=("#C9DDDF", "#35525D"), muted=("#48636C", "#A1C0C8"),
+                  radius=10, motif="waves"),
+    "Forest": dict(primary="#397852", hover="#29613F", accent="#87C69B",
+                   hero="#28583F", hero_muted="#D4E9D9", hero_track="#427357",
+                   side=("#DFE8DF", "#202E25"), surface=("#F4F7F0", "#29372C"),
+                   alt=("#E4EDDF", "#344738"), background=("#E9EFE5", "#1C2820"),
+                   line=("#CFDCCD", "#415645"), muted=("#526653", "#A8C0AB"),
+                   radius=24, motif="leaves"),
+    "Sunset": dict(primary="#B45738", hover="#97452B", accent="#F1A47E",
+                   hero="#843D37", hero_muted="#F6DED2", hero_track="#A45A50",
+                   side=("#EFE1DA", "#342522"), surface=("#FAF4EF", "#3B2B29"),
+                   alt=("#F2E5DC", "#4A3430"), background=("#F2E9E2", "#2B201F"),
+                   line=("#E1D0C5", "#5A403A"), muted=("#745C50", "#D0ADA0"),
+                   radius=14, motif="sun"),
+}

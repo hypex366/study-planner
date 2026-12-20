@@ -1,7 +1,12 @@
-
 __pycache__/
 *.py[cod]
-vc_study.db
 .venv/
 venv/
 .env
+vc_study.db
+vc_study.db-journal
+vc_study.db-shm
+vc_study.db-wal
+settings.json
+vc_study_before_restore_*.json
+vc_study_backup*.json
