@@ -151,6 +151,7 @@ class VCStudyApp(ctk.CTk):
             messagebox.showerror(self.t("Error"), str(exc), parent=self)
 
     def _shell(self):
+        self._rendered_view = None
         for child in self.winfo_children():
             if not isinstance(child, tk.Toplevel):
                 child.destroy()
@@ -193,7 +194,11 @@ class VCStudyApp(ctk.CTk):
     def animate_bar(self, bar, target):
         self.motion.tween(("bar", str(bar)), 0, target, bar.set, duration=300)
 
-    def show_view(self, view):
+    def show_view(self, view, force=False):
+        # Repeated clicks on the active navigation item do not need a full
+        # destroy-and-rebuild cycle. Data-changing callers use force=True.
+        if not force and getattr(self, "_rendered_view", None) == view:
+            return
         if self.search_job:
             self.after_cancel(self.search_job)
             self.search_job = None
@@ -210,6 +215,7 @@ class VCStudyApp(ctk.CTk):
         {"Dashboard": self.dashboard, "Tasks": self.tasks_page, "Calendar": self.calendar_page,
          "Statistics": self.statistics_page, "Focus": self.focus_page,
          "Settings": self.settings_page}[view]()
+        self._rendered_view = view
         self.after_idle(lambda: self.move_nav_indicator(view))
 
     def header(self, title, subtitle=None, action=False):
@@ -421,6 +427,9 @@ class VCStudyApp(ctk.CTk):
         self.task_scroll = ctk.CTkScrollableFrame(self.body, fg_color=ALT, corner_radius=16)
         self.task_scroll.grid(row=2, column=0, sticky="nsew")
         self.body.grid_rowconfigure(2, weight=1)
+        self.task_cards = {}
+        self.task_count_label = None
+        self.task_empty_label = None
         self.search_var.trace_add("write", self.queue_search)
         self.refresh_tasks()
 
@@ -442,10 +451,11 @@ class VCStudyApp(ctk.CTk):
 
     def clear_filters(self):
         self.filters.update(status="All", subject="", priority="Any priority", sort="Deadline", hide=False, query="")
-        self.show_view("Tasks")
+        self.show_view("Tasks", force=True)
 
     def filtered_tasks(self):
         tasks = self.db.get_tasks()
+        self._all_task_ids = {task["id"] for task in tasks}
         f = self.filters
         query = f["query"].strip().casefold()
         if query:
@@ -476,23 +486,57 @@ class VCStudyApp(ctk.CTk):
     def refresh_tasks(self):
         if self.view != "Tasks" or not self.task_scroll.winfo_exists():
             return
-        for child in self.task_scroll.winfo_children():
-            child.destroy()
         tasks = self.filtered_tasks()
-        ctk.CTkLabel(self.task_scroll, text=self.t("Found: {count}", count=len(tasks)), text_color=MUTED).pack(anchor="w", padx=12, pady=8)
-        if not tasks:
-            ctk.CTkLabel(self.task_scroll, text=self.t("No tasks found") + "\n" + self.t("Change filters or add a task."),
-                         text_color=MUTED).pack(pady=24)
+        if self.task_count_label is None or not self.task_count_label.winfo_exists():
+            self.task_count_label = ctk.CTkLabel(self.task_scroll, text="", text_color=MUTED)
+            self.task_count_label.pack(anchor="w", padx=12, pady=8)
+        self.task_count_label.configure(text=self.t("Found: {count}", count=len(tasks)))
+
+        if self.task_empty_label is None or not self.task_empty_label.winfo_exists():
+            self.task_empty_label = ctk.CTkLabel(
+                self.task_scroll,
+                text=self.t("No tasks found") + "\n" + self.t("Change filters or add a task."),
+                text_color=MUTED,
+            )
+        if tasks:
+            self.task_empty_label.pack_forget()
+        elif not self.task_empty_label.winfo_manager():
+            self.task_empty_label.pack(pady=24)
+
+        # Reuse cards when search and filters change. Only changed task content
+        # is rebuilt; removed database rows are dropped from the cache.
+        all_ids = getattr(self, "_all_task_ids", set())
+        for task_id in list(self.task_cards):
+            card, _signature = self.task_cards[task_id]
+            if task_id not in all_ids:
+                card.destroy()
+                del self.task_cards[task_id]
+            else:
+                card.pack_forget()
+
         for task in tasks:
-            card = self.panel(self.task_scroll)
+            task_id = task["id"]
+            signature = tuple(task.get(key, "") for key in
+                              ("title", "subject", "due_date", "priority", "completed",
+                               "description", "notes"))
+            cached = self.task_cards.get(task_id)
+            if cached and cached[1] != signature:
+                cached[0].destroy()
+                del self.task_cards[task_id]
+                cached = None
+            if cached:
+                card = cached[0]
+            else:
+                card = self.panel(self.task_scroll)
+                self.task_row(card, task)
+                details = [task["description"]] if task.get("description") else []
+                if task.get("notes"):
+                    details.append(self.t("Notes") + ": " + task["notes"])
+                if details:
+                    ctk.CTkLabel(card, text="\n".join(details), text_color=MUTED, justify="left",
+                                 wraplength=650).pack(anchor="w", padx=48, pady=(0, 10))
+                self.task_cards[task_id] = (card, signature)
             card.pack(fill="x", padx=5, pady=4)
-            self.task_row(card, task)
-            details = [task["description"]] if task.get("description") else []
-            if task.get("notes"):
-                details.append(self.t("Notes") + ": " + task["notes"])
-            if details:
-                ctk.CTkLabel(card, text="\n".join(details), text_color=MUTED, justify="left",
-                             wraplength=650).pack(anchor="w", padx=48, pady=(0, 10))
 
     def calendar_page(self):
         self.header("Calendar", "Weekly schedule")
@@ -500,7 +544,7 @@ class VCStudyApp(ctk.CTk):
         nav.grid(row=1, column=0, sticky="ew", pady=(0, 12))
         def shift(amount):
             self.calendar_offset = 0 if amount == 0 else self.calendar_offset + amount
-            self.show_view("Calendar")
+            self.show_view("Calendar", force=True)
         self.button(nav, "Previous", lambda: shift(-1), width=85).pack(side="left")
         self.button(nav, "Go to today", lambda: shift(0), width=105).pack(side="left", padx=6)
         self.button(nav, "Next", lambda: shift(1), width=75).pack(side="left")
@@ -637,7 +681,7 @@ class VCStudyApp(ctk.CTk):
                 title, message = "Break complete", "Ready for another session?"
             self.remaining = self.total_seconds
             if self.view == "Focus":
-                self.show_view("Focus")
+                self.show_view("Focus", force=True)
             messagebox.showinfo(self.t(title), self.t(message), parent=self)
             return
         self.timer_job = self.after(1000, self.tick_timer)
@@ -650,7 +694,7 @@ class VCStudyApp(ctk.CTk):
         self.phase = "Work"
         self.total_seconds = self.remaining = self.settings["work_minutes"] * 60
         if self.view == "Focus":
-            self.show_view("Focus")
+            self.show_view("Focus", force=True)
 
     def settings_page(self):
         self.header("Settings and data")
@@ -861,7 +905,7 @@ class VCStudyApp(ctk.CTk):
             backup = self.settings_path.parent / f"vc_study_before_restore_{datetime.now():%Y%m%d_%H%M%S_%f}.json"
             backup.write_text(json.dumps(self.db.export_payload(), ensure_ascii=False, indent=2), encoding="utf-8")
             self.db.restore_payload(payload)
-            self.show_view("Dashboard")
+            self.show_view("Dashboard", force=True)
             messagebox.showinfo(self.t("Restored"), str(backup), parent=self)
         except (OSError, ValueError, TypeError, KeyError) as exc:
             messagebox.showerror(self.t("Error"), str(exc), parent=self)
@@ -929,7 +973,7 @@ class VCStudyApp(ctk.CTk):
             else:
                 self.db.add_task(data)
             close()
-            self.show_view(self.view)
+            self.show_view(self.view, force=True)
         buttons = ctk.CTkFrame(panel, fg_color="transparent")
         buttons.grid(row=13, column=0, sticky="ew", pady=12)
         self.button(buttons, "Save", save).pack(side="left", padx=4)
@@ -942,7 +986,7 @@ class VCStudyApp(ctk.CTk):
     def toggle_task(self, task):
         completed = not bool(task["completed"])
         self.db.set_completed(task["id"], completed)
-        self.show_view(self.view)
+        self.show_view(self.view, force=True)
         if completed:
             self.show_undo(task["id"])
 
@@ -953,14 +997,14 @@ class VCStudyApp(ctk.CTk):
         def undo():
             self.db.set_completed(task_id, False)
             toast.destroy()
-            self.show_view(self.view)
+            self.show_view(self.view, force=True)
         self.button(toast, "Undo", undo, width=70).pack(side="left", padx=(0, 8))
         self.after(5000, lambda: toast.destroy() if toast.winfo_exists() else None)
 
     def delete_task(self, task):
         if messagebox.askyesno(self.t("Delete task?"), self.t("Delete this task?"), parent=self):
             self.db.delete_task(task["id"])
-            self.show_view(self.view)
+            self.show_view(self.view, force=True)
 
     def on_close(self):
         self.motion.cancel_all()

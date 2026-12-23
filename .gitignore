@@ -10,3 +10,8 @@ vc_study.db-wal
 settings.json
 vc_study_before_restore_*.json
 vc_study_backup*.json
+*.exe
+*.spec
+build/
+dist/
+_build*/
